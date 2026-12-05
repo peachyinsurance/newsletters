@@ -1,1 +1,40 @@
-[]
+[
+  {
+    "tip_title": "Your Dwelling Coverage Was Set at a Number. When Did You Last Check If That Number Still Holds?",
+    "topic": "Home Insurance - Dwelling Coverage Adequacy After Year of Construction Cost Changes",
+    "blurb": "💡 **Insurance Tip: Your Dwelling Coverage Was Set at a Number. When Did You Last Check If That Number Still Holds?**\n\nYour dwelling coverage limit — the number that determines how much your policy pays to rebuild your home after a total loss — is usually set when you first buy the policy and then quietly renewed at that same amount year after year. The issue is that construction costs don't sit still. Labor and materials have moved significantly over the past few years, and a rebuild cost estimate from a few years ago can be meaningfully lower than what it would actually cost to rebuild the same house today. The simple check: pull up your declarations page and look at the dwelling limit. Then ask whether that number was ever updated to reflect current local construction costs, not just the original purchase price.\n\nNot sure if your dwelling limit still reflects what it would cost to rebuild your home today? Your Peachy agent can walk through that with you.\n\n📖 [Learn more from Policygenius](https://www.policygenius.com/homeowners-insurance/what-is-dwelling-coverage/)",
+    "summary": "Covers dwelling coverage limit adequacy as a year-end check, specifically that limits set at policy inception may no longer reflect current construction costs — framed as a declarations-page review action item distinct from prior tips on the 80% coinsurance rule, guaranteed replacement cost endorsements, and renewal-triggered reviews.",
+    "source_url": "https://www.policygenius.com/homeowners-insurance/what-is-dwelling-coverage/",
+    "source_name": "Policygenius",
+    "sponsor_name": "Peachy Insurance",
+    "category": "home",
+    "total_score": "24",
+    "relevance_score": "9",
+    "actionability_score": "8",
+    "timeliness_score": "7",
+    "scoring_notes": "Strong relevance for both audiences — 78% homeownership rate in East Cobb makes this directly applicable to the majority of readers. December year-end framing gives it a natural timing hook as people review finances heading into the new year. Prior tips on this subject covered the 80% coinsurance rule, the guaranteed replacement cost endorsement, and fall renewal as a trigger — this tip is a fresh angle specifically framed as a year-over-year construction cost drift check at December year-end rather than a renewal trigger or coinsurance mechanics explainer. Policygenius is on the trusted sources list.",
+    "date_generated": "2026-12-05",
+    "status": "pending",
+    "newsletter_name": "East_Cobb_Connect",
+    "default_winner": ""
+  },
+  {
+    "tip_title": "You Probably Already Have Roadside Assistance. But Do You Know Where It Actually Comes From?",
+    "topic": "Auto Insurance - Roadside Assistance Coverage Check",
+    "blurb": "💡 **Insurance Tip: You Probably Already Have Roadside Assistance. But Do You Know Where It Actually Comes From?**\n\nHere's something worth knowing before you get stranded in the December cold: roadside assistance coverage can come from multiple places at once. Your auto policy might have it as a low-cost add-on. Your credit card might include it as a cardholder benefit. Your vehicle's manufacturer warranty might cover it too. The problem isn't that people don't have it — it's that they don't know which source to call when something actually goes wrong, or they're paying for it in two places without realizing it. Take five minutes this month to check your auto declarations page and your credit card benefits page so you're not figuring it out on the side of a cold road.\n\nNot sure if roadside assistance is on your auto policy or what it covers? Your Peachy agent can pull that up for you in about two minutes.\n\n📖 [Learn more from NerdWallet](https://www.nerdwallet.com/insurance/auto/learn/roadside-assistance)",
+    "summary": "Covers roadside assistance coverage as a check-before-you-need-it action item, specifically the overlap between auto policy add-ons, credit card benefits, and vehicle warranties — framed around avoiding duplicate coverage and knowing which source to use.",
+    "source_url": "https://www.nerdwallet.com/insurance/auto/learn/roadside-assistance",
+    "source_name": "NerdWallet",
+    "sponsor_name": "Peachy Insurance",
+    "category": "auto",
+    "total_score": "25",
+    "relevance_score": "8",
+    "actionability_score": "9",
+    "timeliness_score": "8",
+    "scoring_notes": "High relevance for both audiences — both have vehicles and many have credit cards with embedded benefits they're not using. December cold-weather driving makes this seasonally timely. Actionability is strong: two specific things to check (declarations page, credit card benefits). Prior tip on this topic (July 27) was framed as a check-before-you-buy angle; this tip is framed around identifying which source to use and avoiding duplicate coverage — a meaningfully different angle. NerdWallet is a trusted source per the skill's list.",
+    "date_generated": "2026-12-05",
+    "status": "pending",
+    "newsletter_name": "East_Cobb_Connect",
+    "default_winner": "yes"
+  }
+]
