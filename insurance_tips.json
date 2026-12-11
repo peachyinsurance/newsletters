@@ -1,1 +1,21 @@
-[]
+[
+  {
+    "tip_title": "December Driving Puts Both Auto Coverages to Work. Do You Know Which Does What?",
+    "topic": "Auto Insurance - Comprehensive vs. Collision Coverage December Driving Angle",
+    "blurb": "💡 **Insurance Tip: December Driving Puts Both Auto Coverages to Work. Do You Know Which Does What?**\n\nMost people know they have comprehensive and collision on their auto policy. Far fewer know which one actually pays out when something goes wrong this time of year. If you slide into another car on an icy road, that's collision. If a shopping cart dents your door in a crowded holiday parking lot, or a deer jumps out on a dark December evening, that's comprehensive. Two different coverages, two different deductibles, two very different claims processes — and December has a way of testing both of them in the same week. Pull up your declarations page and confirm both are in place, and take a look at the deductible on each so there are no surprises if you need to use one.\n\nNot sure what your deductibles are or whether you have both coverages? Your Peachy agent can pull that up for you in about two minutes.\n\n📖 [Learn more from MoneyGeek](https://www.moneygeek.com/insurance/auto/comprehensive-vs-collision-insurance/)",
+    "summary": "Covers the functional difference between comprehensive and collision auto coverage framed around December-specific scenarios (icy roads, holiday parking lots, deer strikes in winter darkness), as a prompt to confirm both coverages are in place and review deductible amounts before peak exposure.",
+    "source_url": "https://www.moneygeek.com/insurance/auto/comprehensive-vs-collision-insurance/",
+    "source_name": "MoneyGeek",
+    "sponsor_name": "Peachy Insurance",
+    "category": "auto",
+    "total_score": "21",
+    "relevance_score": "7",
+    "actionability_score": "7",
+    "timeliness_score": "7",
+    "scoring_notes": "Prior comp vs. collision tip (Jun 29) was a general what-each-pays-for explainer. This tip uses a December-specific scenario set (ice, holiday parking lots, winter deer activity) to distinguish the two coverages in context readers are living in right now — a meaningfully different angle. Source (moneygeek.com) is not on the preferred trusted-source list; selected as last-resort per hard minimum rule since no candidates from trusted sources cleared the dedup and freshness requirements. Works for both East Cobb audiences: suburban car-dependent households with December driving exposure.",
+    "date_generated": "2026-12-11",
+    "status": "pending",
+    "newsletter_name": "East_Cobb_Connect",
+    "default_winner": "yes"
+  }
+]
