@@ -1,1 +1,21 @@
-[]
+[
+  {
+    "tip_title": "Icy Driveways and Open Bars: The Holiday Liability Scenario Most Hosts Never Think About",
+    "topic": "Home Insurance - Holiday Social Host Liability",
+    "blurb": "💡 **Insurance Tip: Icy Driveways and Open Bars: The Holiday Liability Scenario Most Hosts Never Think About**\n\nHoliday hosting in December creates two specific liability exposures that most people never connect to their homeowners policy. The first is the driveway or front walk — if a guest slips on ice and gets hurt, that's a premises liability situation, and your personal liability coverage is what responds. The second is social host liability, which applies when a guest is over-served at your home and then causes an accident after leaving. Not every state's laws treat this the same way, but the financial exposure is real either way. Your homeowners policy's personal liability limit is the first line of defense for both scenarios, and if that limit is on the lower end (the default is usually $100,000), December is a reasonable time to look at that number.\n\nNot sure where your liability limit sits or whether it's enough for your household? Your Peachy agent can pull that up and walk through it with you in a few minutes.\n\n📖 [Learn more from U.S. News & World Report](https://www.usnews.com/insurance/homeowners-insurance/holiday-homeowners-liability-coverage)",
+    "summary": "Covers holiday hosting liability on homeowners policies from two specific angles: premises liability for slip-and-fall incidents on icy driveways and social host liability when over-served guests cause harm after leaving. Framed as a December limit-check rather than a general hosting awareness tip.",
+    "source_url": "https://www.usnews.com/insurance/homeowners-insurance/holiday-homeowners-liability-coverage",
+    "source_name": "U.S. News & World Report",
+    "sponsor_name": "Peachy Insurance",
+    "category": "home",
+    "total_score": "27",
+    "relevance_score": "9",
+    "actionability_score": "8",
+    "timeliness_score": "10",
+    "scoring_notes": "December is peak holiday hosting season and Georgia gets cold enough for icy surfaces to be a real concern. Social host liability is a genuinely underknown angle. Prior tip on holiday hosting liability (Nov 20) was framed around Thanksgiving and covered general premises liability — this one adds the social host / over-served guest angle and the icy-driveway specificity, making it a meaningfully different approach. High homeownership rate (78%) in East Cobb means the homeowners policy angle lands. Source (usnews.com) is not on the canonical trusted list but is a well-established consumer finance publication; flagged but kept because no on-list source covered this specific topic in the candidate set, and the guardrail says to flag rather than auto-drop. Scoring_notes: repeat subject of holiday hosting liability with new angles (social host liability + icy-driveway premises scenario vs. prior tip's general Thanksgiving guest injury framing).",
+    "date_generated": "2026-12-18",
+    "status": "pending",
+    "newsletter_name": "East_Cobb_Connect",
+    "default_winner": "yes"
+  }
+]
