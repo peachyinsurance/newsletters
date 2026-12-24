@@ -14,7 +14,7 @@
     "timeliness_score": "6",
     "scoring_notes": "78% homeowner audience in both newsletters. The 'what actually drives your premium' angle hasn't been covered in the prior 6 months — prior tips addressed limits, endorsements, deductibles, and renewal timing, but not the pricing factors themselves. Useful for anyone who saw a renewal increase and wants to understand it. NAIC is a trusted source. Evergreen with mild year-end relevance given renewal timing. Slightly lower actionability since readers can't change most factors, but the claims-history angle gives them one concrete data point to act on.",
     "date_generated": "2026-12-24",
-    "status": "pending",
+    "status": "rejected",
     "newsletter_name": "East_Cobb_Connect",
     "default_winner": ""
   },
@@ -33,7 +33,7 @@
     "timeliness_score": "7",
     "scoring_notes": "78% homeowner audience in both newsletters. December is a natural renewal month for many policies, making this a timely prompt. The independent-agent comparison angle hasn't been covered — prior tips on annual review (Jul 20, Sep 28) focused on updating limits after improvements, not on the act of comparing options at renewal. Consumer Reports is a trusted source. No carrier names, no premium figures, soft CTA toward Peachy's independent agent value proposition.",
     "date_generated": "2026-12-24",
-    "status": "pending",
+    "status": "approved",
     "newsletter_name": "East_Cobb_Connect",
     "default_winner": "yes"
   }
