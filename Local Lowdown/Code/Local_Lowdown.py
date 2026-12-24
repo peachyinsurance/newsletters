@@ -184,7 +184,7 @@ def fetch_news_brave(search_terms: list[str]) -> list[dict]:
     """Fetch recent news articles via Brave Search News API. Returns real source URLs.
 
     Freshness anchors to ISSUE_DATE via `brave_freshness_for_issue()` when
-    set (10-day lookback from that Thursday), otherwise 'pw' (past week)."""
+    set (10 days ending that Thursday, or today if earlier), otherwise 'pw' (past week)."""
     headers = {
         "Accept": "application/json",
         "Accept-Encoding": "gzip",

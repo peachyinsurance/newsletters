@@ -1,0 +1,96 @@
+name: East Cobb Connect Weekly Draft
+
+# Every Monday: clear last issue's East Cobb Connect content, then draft the
+# issue for Thursday of the FOLLOWING week (Mon 12/28 drafts Thu 01/07).
+# Stops at a draft in Notion + the review app; nothing is sent.
+#
+# IMPORTANT: this reuses the single "Current Edition" page, so this week's
+# issue must be finished and copied out before Monday.
+
+on:
+  schedule:
+    # Off the hour because GitHub delays on-the-hour crons most. Starts can
+    # still slip by hours; the issue date is worked out from the week.
+    - cron: '17 9 * * 1'
+  workflow_dispatch:
+    inputs:
+      issue_date:
+        description: 'Issue date (MM/DD/YYYY). Empty = Thursday of the following week.'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write   # assembler re-hosts images to gh-pages
+  actions: write    # dispatches the chain
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    # Same group as assemble_newsletter.yml, so two runs never rebuild the page at once.
+    concurrency:
+      group: assemble-East_Cobb_Connect-all
+      cancel-in-progress: false
+    env:
+      NEWSLETTER: East_Cobb_Connect
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      NOTION_API_KEY: ${{ secrets.NOTION_API_KEY }}
+      NOTION_PETS_DB_ID: ${{ secrets.NOTION_PETS_DB_ID }}
+      NOTION_RESTAURANTS_DB_ID: ${{ secrets.NOTION_RESTAURANTS_DB_ID }}
+      NOTION_LOWDOWN_DB_ID: ${{ secrets.NOTION_LOWDOWN_DB_ID }}
+      NOTION_RE_DB_ID: ${{ secrets.NOTION_RE_DB_ID }}
+      NOTION_INTRO_DB_ID: ${{ secrets.NOTION_INTRO_DB_ID }}
+      NOTION_EVENTS_DB_ID: ${{ secrets.NOTION_EVENTS_DB_ID }}
+      NOTION_FREE_EVENTS_DB_ID: ${{ secrets.NOTION_FREE_EVENTS_DB_ID }}
+      NOTION_POLLS_DB_ID: ${{ secrets.NOTION_POLLS_DB_ID }}
+      NOTION_WEEKEND_PLANNER_DB_ID: ${{ secrets.NOTION_WEEKEND_PLANNER_DB_ID }}
+      NOTION_BUSINESS_BRIEF_DB_ID: ${{ secrets.NOTION_BUSINESS_BRIEF_DB_ID }}
+      NOTION_TIPS_DB_ID: ${{ secrets.NOTION_TIPS_DB_ID }}
+      NOTION_MEMES_DB_ID: ${{ secrets.NOTION_MEMES_DB_ID }}
+      NOTION_IN_SEARCH_OF_DB_ID: ${{ secrets.NOTION_IN_SEARCH_OF_DB_ID }}
+      NOTION_SPONSOR_DB_ID: ${{ secrets.NOTION_SPONSOR_DB_ID }}
+      NOTION_PARENT_PAGE_ID: ${{ secrets.NOTION_PARENT_PAGE_ID }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - run: pip install requests Pillow
+
+      - name: Work out the issue date
+        id: issue
+        env:
+          TZ: America/New_York
+          ISSUE_DATE: ${{ github.event.inputs.issue_date || '' }}
+          PYTHONPATH: NewsletterCreation/Code
+        run: |
+          d=$(python -c "import os; from datetime import date; from event_date_filter import parse_issue_date, following_week_issue_date as f; print((parse_issue_date(os.environ['ISSUE_DATE']) or f(date.today())).strftime('%m/%d/%Y'))")
+          echo "Drafting East Cobb Connect for $d"
+          echo "date=$d" >> "$GITHUB_OUTPUT"
+
+      # CUTOFF_DAYS=1 keeps rows made today or yesterday, so re-running this
+      # workflow doesn't archive the draft it just made.
+      - name: Archive last issue's content
+        env:
+          CUTOFF_DAYS: '1'
+        run: python NewsletterCreation/Code/archive_stale_rows.py
+
+      # Must finish before any new content exists: the assembler copies hand
+      # edits on the page to the newest DB row, which would otherwise be the
+      # new issue's.
+      - name: Clear the Current Edition page
+        env:
+          SECTION: all
+        run: python NewsletterCreation/Code/assemble_newsletter_page.py
+
+      - name: Start the drafting chain
+        env:
+          ISSUE: ${{ steps.issue.outputs.date }}
+        run: |
+          curl -sS --fail-with-body -X POST \
+            -H "Authorization: Bearer $GITHUB_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/peachyinsurance/newsletters/actions/workflows/weekend_events.yml/dispatches \
+            -d "{\"ref\":\"main\",\"inputs\":{\"newsletter\":\"$NEWSLETTER\",\"mode\":\"both\",\"chain\":\"true\",\"issue_date\":\"$ISSUE\"}}"
+          echo "✓ Chain started for $ISSUE"

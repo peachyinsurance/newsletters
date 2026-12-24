@@ -17,6 +17,7 @@ on:
           - 'East_Cobb_Connect'
           - 'Perimeter_Post'
           - 'Lewisville_Lake_Lookout'
+          - 'PP_LLL'
       chain:
         description: 'Continue chain (Restaurants → Featured Event → ...) after this finishes'
         required: false

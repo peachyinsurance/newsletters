@@ -18,6 +18,7 @@ on:
           - 'East_Cobb_Connect'
           - 'Perimeter_Post'
           - 'Lewisville_Lake_Lookout'
+          - 'PP_LLL'
       mode:
         description: 'scrape | write | both. scrape = refresh Notion DB only. write = run Claude over existing rows only. both = scrape then write.'
         required: false
@@ -135,6 +136,7 @@ jobs:
       - name: Scrape job sources (Perimeter Post)
         if: ${{ (github.event.inputs.mode || 'both') != 'write' &&
                 (github.event.inputs.newsletter == 'Perimeter_Post'
+                  || github.event.inputs.newsletter == 'PP_LLL'
                   || github.event.inputs.newsletter == 'all') }}
         env:
           NOTION_API_KEY:            ${{ secrets.NOTION_API_KEY }}
@@ -147,6 +149,7 @@ jobs:
       - name: Scrape job sources (Lewisville Lake Lookout)
         if: ${{ (github.event.inputs.mode || 'both') != 'write' &&
                 (github.event.inputs.newsletter == 'Lewisville_Lake_Lookout'
+                  || github.event.inputs.newsletter == 'PP_LLL'
                   || github.event.inputs.newsletter == 'all') }}
         env:
           NOTION_API_KEY:            ${{ secrets.NOTION_API_KEY }}

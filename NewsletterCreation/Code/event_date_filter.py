@@ -71,6 +71,14 @@ def parse_issue_date(arg: str | None) -> date | None:
         ) from None
 
 
+def following_week_issue_date(today: date) -> date:
+    """Thursday of the week after `today`'s Monday-start week. Anchored to
+    the week, not the day, so a Monday cron that GitHub starts late (even on
+    Tuesday) still targets the same issue."""
+    monday = today - timedelta(days=today.weekday())
+    return monday + timedelta(days=10)
+
+
 def section_date_window() -> tuple[date, date | None]:
     """Returns (floor, ceiling) for a section's date window.
 
@@ -93,7 +101,9 @@ def section_date_window() -> tuple[date, date | None]:
 
 def brave_freshness_for_issue(lookback_days: int = 10) -> str:
     """Brave news API `freshness` param. With ISSUE_DATE set, returns
-    'YYYY-MM-DDtoYYYY-MM-DD' for [issue_date - lookback_days, issue_date].
+    'YYYY-MM-DDtoYYYY-MM-DD' for the `lookback_days` ending on issue_date,
+    or ending today when the issue is still ahead: a draft made 10 days
+    early would otherwise search only future dates plus today.
     Without ISSUE_DATE, returns 'pw' (past week, Brave preset).
 
     Used by Local Lowdown so news lookback anchors to the issue's
@@ -101,8 +111,9 @@ def brave_freshness_for_issue(lookback_days: int = 10) -> str:
     issue_date = parse_issue_date(os.environ.get("ISSUE_DATE"))
     if not issue_date:
         return "pw"
-    lookback_start = issue_date - timedelta(days=lookback_days)
-    return f"{lookback_start.isoformat()}to{issue_date.isoformat()}"
+    end = min(issue_date, date.today())
+    lookback_start = end - timedelta(days=lookback_days)
+    return f"{lookback_start.isoformat()}to{end.isoformat()}"
 
 
 def filter_events_to_window(events: list[dict], floor: date,

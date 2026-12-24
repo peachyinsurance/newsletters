@@ -17,7 +17,8 @@ name: Scrape Weekend Events
 
 on:
   schedule:
-    # Mondays at 7am ET (11am UTC) — well ahead of Friday's newsletter
+    # Mondays at 11am UTC: scrape everything, then draft Perimeter Post and
+    # Lewisville only. East Cobb Connect drafts via ecc_weekly_draft.yml.
     - cron: '0 11 * * 1'
     # Fridays at 1pm UTC (~9am ET) — archive past events before send
     - cron: '0 13 * * 5'
@@ -125,6 +126,11 @@ jobs:
 
   weekend_events:
     needs: pick-runner
+    # Scrapes upsert into one shared pool DB. Queue overlapping runs (the two
+    # Monday crons) so they can't both create the same event.
+    concurrency:
+      group: weekend-events-scrape
+      cancel-in-progress: false
     runs-on: ${{ needs.pick-runner.outputs.label }}
     # Job-level so every step sees it: the scrapers anchor their date
     # window to it via event_date_filter.effective_today().
@@ -388,5 +394,5 @@ jobs:
             -H "Authorization: Bearer $GITHUB_TOKEN" \
             -H "Accept: application/vnd.github+json" \
             https://api.github.com/repos/peachyinsurance/newsletters/actions/workflows/newsletter.yml/dispatches \
-            -d "{\"ref\":\"main\",\"inputs\":{\"newsletter\":\"${{ github.event.inputs.newsletter || 'all' }}\",\"chain\":\"true\",\"issue_date\":\"${{ github.event.inputs.issue_date || '' }}\"}}"
+            -d "{\"ref\":\"main\",\"inputs\":{\"newsletter\":\"${{ github.event.inputs.newsletter || 'PP_LLL' }}\",\"chain\":\"true\",\"issue_date\":\"${{ github.event.inputs.issue_date || '' }}\"}}"
           echo "→ Triggered Pets (chain continues from here)"
