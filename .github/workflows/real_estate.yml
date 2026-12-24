@@ -13,6 +13,7 @@ on:
           - 'East_Cobb_Connect'
           - 'Perimeter_Post'
           - 'Lewisville_Lake_Lookout'
+          - 'PP_LLL'
       chain:
         description: 'Continue chain (Weekend Planner → Business Brief → ...) after this finishes'
         required: false

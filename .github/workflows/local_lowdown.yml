@@ -13,6 +13,7 @@ on:
           - 'East_Cobb_Connect'
           - 'Perimeter_Post'
           - 'Lewisville_Lake_Lookout'
+          - 'PP_LLL'
       chain:
         description: 'Continue chain (Real Estate → Weekend Planner → ...) after this finishes'
         required: false
@@ -22,7 +23,7 @@ on:
           - 'true'
           - 'false'
       issue_date:
-        description: 'Issue date (MM/DD/YYYY). Empty = today + past week. Sets Brave news lookback to (issue_date - 10 days) through issue_date.'
+        description: 'Issue date (MM/DD/YYYY). Empty = today + past week. Sets Brave news lookback to the 10 days ending on issue_date, or today if that is earlier.'
         required: false
         default: ''
         type: string

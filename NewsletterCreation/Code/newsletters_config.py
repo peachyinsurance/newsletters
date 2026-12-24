@@ -208,12 +208,21 @@ def beehiiv_credentials(newsletter_name: str) -> dict:
     return {"publication_id": pub, "template_post_id": post}
 
 
+# Named groups accepted by filter_by_env() alongside single names and "all".
+# PP_LLL is the Monday weekend_events.yml cron's chain target: East Cobb
+# Connect drafts on its own schedule (ecc_weekly_draft.yml).
+NEWSLETTER_GROUPS: dict[str, list[str]] = {
+    "PP_LLL": ["Perimeter_Post", "Lewisville_Lake_Lookout"],
+}
+
+
 def filter_by_env(env_var: str = "NEWSLETTER") -> list[dict]:
     """Return NEWSLETTERS filtered by an env var (default: process all).
 
     Used by section pipelines that support a per-newsletter workflow_dispatch
     input. The env var should hold a single newsletter name (e.g.
-    "East_Cobb_Connect") or "all" / unset to process every newsletter.
+    "East_Cobb_Connect"), a NEWSLETTER_GROUPS key (e.g. "PP_LLL"), or
+    "all" / unset to process every newsletter.
 
     Raises ValueError on an unrecognized value rather than silently falling
     back to all — a typo'd or malformed brand value should fail loudly, not
@@ -225,7 +234,9 @@ def filter_by_env(env_var: str = "NEWSLETTER") -> list[dict]:
     nl = NEWSLETTERS_DICT.get(arg)
     if nl:
         return [nl]
+    if arg in NEWSLETTER_GROUPS:
+        return [NEWSLETTERS_DICT[n] for n in NEWSLETTER_GROUPS[arg]]
     raise ValueError(
         f"Unknown {env_var} '{arg}'. Expected 'all', unset, or one of: "
-        f"{newsletter_names()}. Refusing to silently fall back to all."
+        f"{newsletter_names() + list(NEWSLETTER_GROUPS)}. Refusing to silently fall back to all."
     )

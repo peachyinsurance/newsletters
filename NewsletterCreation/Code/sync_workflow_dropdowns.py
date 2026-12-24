@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 sys.path.append(os.path.dirname(__file__))
-from newsletters_config import newsletter_names
+from newsletters_config import NEWSLETTER_GROUPS, newsletter_names
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 WORKFLOWS_DIR = ROOT / ".github" / "workflows"
@@ -56,7 +56,15 @@ def sync_file(path: Path, names: list[str]) -> bool:
     if "      newsletter:" not in text:
         return False
     new_options = render_options(names)
-    new_text, n = PATTERN.subn(lambda m: m.group(1) + new_options, text)
+
+    def _replace(m: re.Match) -> str:
+        # Keep group options (e.g. PP_LLL) only where a workflow already
+        # offers them; most workflows accept single newsletters only.
+        groups = "".join(f"          - '{g}'\n" for g in NEWSLETTER_GROUPS
+                         if f"          - '{g}'\n" in m.group(0))
+        return m.group(1) + new_options + groups
+
+    new_text, n = PATTERN.subn(_replace, text)
     if n and new_text != text:
         path.write_text(new_text, encoding="utf-8")
         return True
